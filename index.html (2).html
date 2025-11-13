@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxograma Interativo - Toxoplasmose Materna e Congênita</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .flow-section {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .flow-section h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .flow-step {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .flow-step h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .flow-step p {
+            margin-bottom: 10px;
+        }
+        
+        .flow-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .result {
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #3498db;
+            display: none;
+        }
+        
+        .result.active {
+            display: block;
+        }
+        
+        .result h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+        
+        .treatment {
+            background-color: #e8f6f3;
+            border-left: 5px solid #1abc9c;
+        }
+        
+        .prevention {
+            background-color: #fff9e6;
+            border-left: 5px solid #f39c12;
+        }
+        
+        .alert {
+            background-color: #fdeaea;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .info {
+            background-color: #e8f4fc;
+            border-left: 5px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-options {
+                flex-direction: column;
+            }
+            
+            .option-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fluxograma Interativo - Toxoplasmose Materna e Congênita</h1>
+            <p class="subtitle">Baseado na Nota Técnica nº 100/2022-CGPAM/DSMI/SAPS/MS</p>
+        </header>
+        
+        <div class="flow-container">
+            <section class="flow-section">
+                <h2>Pré-Natal - Primeira Sorologia</h2>
+                
+                <div class="flow-step">
+                    <h3>1. Avaliação Inicial</h3>
+                    <p>Verificar resultado de sorologia para toxoplasmose realizada em gestação anterior:</p>
+                    <div class="flow-options">
+                        <button class="option-btn" onclick="showResult('result1a')">IgG (+) e IgM (- ou +)</button>
+                        <button class="option-btn" onclick="showResult('result1b')">IgG (-) e IgM (-) ou sorologia desconhecida</button>
+                    </div>
+                    
+                    <div id="result1a" class="result">
+                        <h4>Infecção anterior à gestação</h4>
+                        <p>Não solicitar nova sorologia. Manter orientações para prevenção da infecção.</p>
+                        <p>Pré-natal de risco habitual.</p>
+                    </div>
+                    
+                    <div id="result1b" class="result">
+                        <h4>Gestante suscetível ou status desconhecido</h4>
+                        <p>Solicitar IgG e IgM para toxoplasmose.</p>
+                        <p>Proceder conforme resultado da sorologia atual.</p>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <h3>2. Interpretação da Sorologia</h3>
+                    <p>Selecione o resultado da sorologia atual:</p>
+                    <div class="flow-options">
+                        <button class="option-btn" onclick="showResult('result2a')">IgG (+) e IgM (-)</button>
+                        <button class="option-btn" onclick="showResult('result2b')">IgG (-) e IgM (-)</button>
+                        <button class="option-btn" onclick="showResult('result2c')">IgG (+) e IgM (+)</button>
+                        <button class="option-btn" onclick="showResult('result2d')">IgG (-) e IgM (+)</button>
+                    </div>
+                    
+                    <div id="result2a" class="result">
+                        <h4>Infecção anterior à gestação</h4>
+                        <p>Não há necessidade de novas sorologias.</p>
+                        <p>Manter orientações para prevenção da infecção.</p>
+                        <p>Pré-natal de risco habitual.</p>
+                    </div>
+                    
+                    <div id="result2b" class="result">
+                        <h4>Gestante suscetível</h4>
+                        <p>Reforçar medidas de prevenção primária.</p>
+                        <p>Repetir sorologia a cada 3 meses (idealmente a cada mês) e no parto.</p>
+                        <p>Caso a gestante persista soronegativa, realizar última sorologia 2 a 4 semanas após o parto.</p>
+                    </div>
+                    
+                    <div id="result2c" class="result">
+                        <h4>Possibilidade de infecção durante a gestação</h4>
+                        <p>Iniciar espiramicina imediatamente.</p>
+                        <p>Realizar teste de avidez de IgG na mesma amostra.</p>
+                        <p>Se impossível realizar o teste de avidez na mesma amostra, coletar nova amostra o mais rápido possível.</p>
+                        
+                        <div class="flow-options">
+                            <button class="option-btn" onclick="showResult('result2c1')">Alta avidez de IgG</button>
+                            <button class="option-btn" onclick="showResult('result2c2')">Baixa/Moderada avidez de IgG</button>
+                        </div>
+                        
+                        <div id="result2c1" class="result">
+                            <h4>Provável infecção anterior à gestação</h4>
+                            <p>Interromper o uso de espiramicina.</p>
+                            <p>Manter pré-natal de risco habitual.</p>
+                        </div>
+                        
+                        <div id="result2c2" class="result">
+                            <h4>Provável infecção aguda</h4>
+                            <p>Encaminhar para pré-natal de alto risco.</p>
+                            <p>Realizar amniocentese após 18 semanas de gestação (mínimo de 4 semanas após provável infecção).</p>
+                            <p>Ultrassom fetal mensal ou bimensal.</p>
+                            <p>Manter espiramicina até amniocentese.</p>
+                            
+                            <div class="flow-options">
+                                <button class="option-btn" onclick="showResult('result2c2a')">PCR LA (+) e/ou alteração no US fetal</button>
+                                <button class="option-btn" onclick="showResult('result2c2b')">PCR LA (-) e US fetal normal</button>
+                            </div>
+                            
+                            <div id="result2c2a" class="result">
+                                <h4>Infecção fetal confirmada</h4>
+                                <p>Substituir espiramicina por SD/P/AF e manter até o parto.</p>
+                                <p>Investigação completa do recém-nascido.</p>
+                            </div>
+                            
+                            <div id="result2c2b" class="result">
+                                <h4>Sem evidência de infecção fetal</h4>
+                                <p>Considerar manter espiramicina ou substituir por SD/P/AF até o parto.</p>
+                                <p>Avaliar idade gestacional e risco fetal.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="result2d" class="result">
+                        <h4>Infecção muito recente ou IgM falso-positivo</h4>
+                        <p>Iniciar espiramicina imediatamente.</p>
+                        <p>Repetir sorologia (IgG e IgM) em 2-3 semanas.</p>
+                        
+                        <div class="flow-options">
+                            <button class="option-btn" onclick="showResult('result2d1')">IgM e IgG positivas</button>
+                            <button class="option-btn" onclick="showResult('result2d2')">IgM positiva (ou negativa) e IgG negativa</button>
+                        </div>
+                        
+                        <div id="result2d1" class="result">
+                            <h4>Infecção aguda (soroconversão)</h4>
+                            <p>Manter tratamento com espiramicina.</p>
+                            <p>Encaminhar para pré-natal de alto risco.</p>
+                            <p>Seguir fluxograma para infecção aguda confirmada.</p>
+                        </div>
+                        
+                        <div id="result2d2" class="result">
+                            <h4>Falso-positivo de IgM</h4>
+                            <p>Interromper o uso de espiramicina.</p>
+                            <p>Fazer prevenção da infecção.</p>
+                            <p>Repetir a sorologia após 1 mês.</p>
+                            <p>Se sorologia persistir inalterada, considerar a gestante suscetível.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="flow-section">
+                <h2>Avaliação do Recém-Nascido</h2>
+                
+                <div class="flow-step">
+                    <h3>Indicações para Investigação</h3>
+                    <p>O recém-nascido deve ser investigado para toxoplasmose congênita nas seguintes situações:</p>
+                    <ul>
+                        <li>Mãe com infecção aguda na gestação (provável ou confirmada)</li>
+                        <li>RN com IgM reagente na triagem neonatal (teste do pezinho)</li>
+                        <li>RN com sinais/sintomas sugestivos de infecção congênita</li>
+                        <li>Diagnóstico de toxoplasmose fetal (PCR positiva no líquido amniótico ou US fetal compatível)</li>
+                    </ul>
+                </div>
+                
+                <div class="flow-step">
+                    <h3>Conduta para RN Suspeito</h3>
+                    <p>Realizar sorologia simultânea (pareada) na mãe e filho:</p>
+                    <p>Mãe: IgG e IgM | RN: IgG, IgM e, se possível, IgA</p>
+                    
+                    <div class="flow-options">
+                        <button class="option-btn" onclick="showResult('resultRn1')">RN - IgG REAGENTE e IgM/IgA NÃO REAGENTES</button>
+                        <button class="option-btn" onclick="showResult('resultRn2')">RN - IgG, IgM e IgA NÃO REAGENTES</button>
+                        <button class="option-btn" onclick="showResult('resultRn3')">RN - IgG REAGENTE e IgM e/ou IgA REAGENTE</button>
+                    </div>
+                    
+                    <div id="resultRn1" class="result">
+                        <h4>Anticorpos maternos transferidos</h4>
+                        <p>Repetir sorologia da criança mensalmente.</p>
+                        <p>Se IgG persiste estável ou apresenta elevação: TOXOPLASMOSE CONGÊNITA</p>
+                        <p>Se queda progressiva de IgG até negativo: EXCLUÍDO TOXOPLASMOSE CONGÊNITA</p>
+                    </div>
+                    
+                    <div id="resultRn2" class="result">
+                        <h4>Sem evidência sorológica de infecção</h4>
+                        <p>Repetir sorologia da mãe e da criança em 2 semanas.</p>
+                        <p>Se RN assintomático: criança sem suspeita de toxoplasmose congênita</p>
+                        <p>Se RN com sinais/sintomas de infecção congênita: investigar outras causas</p>
+                    </div>
+                    
+                    <div id="resultRn3" class="result">
+                        <h4>Evidência de infecção congênita</h4>
+                        <p>Iniciar tratamento com SD/P/AF.</p>
+                        <p>Investigar a criança completamente:</p>
+                        <ul>
+                            <li>Exame de fundo de olho</li>
+                            <li>Ultrassom transfontanelar ou TCC</li>
+                            <li>Hemograma completo</li>
+                            <li>Avaliação auditiva (EOA e PEATE)</li>
+                            <li>Líquor (se sintomático)</li>
+                            <li>ALT e AST</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="highlight">
+                <h3>Prevenção Primária</h3>
+                <p>Toda gestante, independente do resultado da sorologia para toxoplasmose, deve ser orientada para prevenção da infecção:</p>
+                <ul>
+                    <li>Ingerir apenas carne bem cozida</li>
+                    <li>Lavar bem frutas e verduras</li>
+                    <li>Evitar contato com fezes de gato</li>
+                    <li>Usar luvas para jardinagem</li>
+                    <li>Lavar as mãos após manipular carne crua ou terra</li>
+                </ul>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e8f6f3;"></div>
+                    <span>Tratamento</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #fff9e6;"></div>
+                    <span>Prevenção</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #fdeaea;"></div>
+                    <span>Alerta</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e8f4fc;"></div>
+                    <span>Informação</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showResult(resultId) {
+            // Esconder todos os resultados
+            const allResults = document.querySelectorAll('.result');
+            allResults.forEach(result => {
+                result.classList.remove('active');
+            });
+            
+            // Mostrar o resultado selecionado
+            const selectedResult = document.getElementById(resultId);
+            if (selectedResult) {
+                selectedResult.classList.add('active');
+                
+                // Rolar para o resultado
+                selectedResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        
+        // Inicializar com alguns resultados visíveis para demonstração
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar o primeiro resultado como exemplo
+            // showResult('result1a');
+        });
+    </script>
+</body>
+</index.html>
